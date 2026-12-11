@@ -39,6 +39,14 @@
     # apis already depends on a2b for the same buf library. Following its node
     # keeps one a2b, and its pulumi closure, in the lock rather than two.
     a2b.follows = "apis/a2b";
+
+    mangonix = {
+      url = "github:UnstoppableMango/nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.flake-parts.follows = "flake-parts";
+      inputs.treefmt-nix.follows = "treefmt-nix";
+      inputs.systems.follows = "systems";
+    };
   };
 
   outputs =
@@ -46,6 +54,7 @@
     flake-parts.lib.mkFlake { inherit inputs; } {
       systems = import inputs.systems;
       imports = [
+        inputs.mangonix.flakeModules.ci
         inputs.systems.flakeModule
         inputs.treefmt-nix.flakeModule
       ];
