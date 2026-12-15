@@ -152,7 +152,7 @@ var file_google_api_field_behavior_proto_extTypes = []protoimpl.ExtensionInfo{
 		ExtensionType: ([]FieldBehavior)(nil),
 		Field:         1052,
 		Name:          "google.api.field_behavior",
-		Tag:           "varint,1052,rep,name=field_behavior,enum=google.api.FieldBehavior",
+		Tag:           "varint,1052,rep,packed,name=field_behavior,enum=google.api.FieldBehavior",
 		Filename:      "google/api/field_behavior.proto",
 	},
 }
@@ -164,13 +164,13 @@ var (
 	//
 	// Examples:
 	//
-	//	string name = 1 [(google.api.field_behavior) = REQUIRED];
-	//	State state = 1 [(google.api.field_behavior) = OUTPUT_ONLY];
-	//	google.protobuf.Duration ttl = 1
-	//	  [(google.api.field_behavior) = INPUT_ONLY];
-	//	google.protobuf.Timestamp expire_time = 1
-	//	  [(google.api.field_behavior) = OUTPUT_ONLY,
-	//	   (google.api.field_behavior) = IMMUTABLE];
+	//   string name = 1 [(google.api.field_behavior) = REQUIRED];
+	//   State state = 1 [(google.api.field_behavior) = OUTPUT_ONLY];
+	//   google.protobuf.Duration ttl = 1
+	//     [(google.api.field_behavior) = INPUT_ONLY];
+	//   google.protobuf.Timestamp expire_time = 1
+	//     [(google.api.field_behavior) = OUTPUT_ONLY,
+	//      (google.api.field_behavior) = IMMUTABLE];
 	//
 	// repeated google.api.FieldBehavior field_behavior = 1052;
 	E_FieldBehavior = &file_google_api_field_behavior_proto_extTypes[0]
@@ -193,8 +193,8 @@ const file_google_api_field_behavior_proto_rawDesc = "" +
 	"\x0eUNORDERED_LIST\x10\x06\x12\x15\n" +
 	"\x11NON_EMPTY_DEFAULT\x10\a\x12\x0e\n" +
 	"\n" +
-	"IDENTIFIER\x10\b:d\n" +
-	"\x0efield_behavior\x12\x1d.google.protobuf.FieldOptions\x18\x9c\b \x03(\x0e2\x19.google.api.FieldBehaviorB\x02\x10\x00R\rfieldBehaviorB\x95\x01\n" +
+	"IDENTIFIER\x10\b:`\n" +
+	"\x0efield_behavior\x12\x1d.google.protobuf.FieldOptions\x18\x9c\b \x03(\x0e2\x19.google.api.FieldBehaviorR\rfieldBehaviorB\x95\x01\n" +
 	"\x0ecom.google.apiB\x12FieldBehaviorProtoP\x01Z&github.com/unmango/slip/gen/google/api\xa2\x02\x03GAX\xaa\x02\n" +
 	"Google.Api\xca\x02\n" +
 	"Google\\Api\xe2\x02\x16Google\\Api\\GPBMetadata\xea\x02\vGoogle::Apib\x06proto3"

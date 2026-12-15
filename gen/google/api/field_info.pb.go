@@ -242,19 +242,19 @@ var (
 	//
 	// Examples:
 	//
-	//	string request_id = 1 [(google.api.field_info).format = UUID4];
-	//	string old_ip_address = 2 [(google.api.field_info).format = IPV4];
-	//	string new_ip_address = 3 [(google.api.field_info).format = IPV6];
-	//	string actual_ip_address = 4 [
-	//	  (google.api.field_info).format = IPV4_OR_IPV6
-	//	];
-	//	google.protobuf.Any generic_field = 5 [
-	//	  (google.api.field_info).referenced_types = {type_name: "ActualType"},
-	//	  (google.api.field_info).referenced_types = {type_name: "OtherType"},
-	//	];
-	//	google.protobuf.Any generic_user_input = 5 [
-	//	  (google.api.field_info).referenced_types = {type_name: "*"},
-	//	];
+	//     string request_id = 1 [(google.api.field_info).format = UUID4];
+	//     string old_ip_address = 2 [(google.api.field_info).format = IPV4];
+	//     string new_ip_address = 3 [(google.api.field_info).format = IPV6];
+	//     string actual_ip_address = 4 [
+	//       (google.api.field_info).format = IPV4_OR_IPV6
+	//     ];
+	//     google.protobuf.Any generic_field = 5 [
+	//       (google.api.field_info).referenced_types = {type_name: "ActualType"},
+	//       (google.api.field_info).referenced_types = {type_name: "OtherType"},
+	//     ];
+	//     google.protobuf.Any generic_user_input = 5 [
+	//       (google.api.field_info).referenced_types = {type_name: "*"},
+	//     ];
 	//
 	// optional google.api.FieldInfo field_info = 291403980;
 	E_FieldInfo = &file_google_api_field_info_proto_extTypes[0]
