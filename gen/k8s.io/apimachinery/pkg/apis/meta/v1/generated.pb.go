@@ -1845,15 +1845,15 @@ type ListOptions struct {
 	//
 	// When `sendInitialEvents` option is set, we require `resourceVersionMatch`
 	// option to also be set. The semantic of the watch request is as following:
-	//   - `resourceVersionMatch` = NotOlderThan
-	//     is interpreted as "data at least as new as the provided `resourceVersion`"
-	//     and the bookmark event is send when the state is synced
-	//     to a `resourceVersion` at least as fresh as the one provided by the ListOptions.
-	//     If `resourceVersion` is unset, this is interpreted as "consistent read" and the
-	//     bookmark event is send when the state is synced at least to the moment
-	//     when request started being processed.
-	//   - `resourceVersionMatch` set to any other value or unset
-	//     Invalid error is returned.
+	// - `resourceVersionMatch` = NotOlderThan
+	//   is interpreted as "data at least as new as the provided `resourceVersion`"
+	//   and the bookmark event is send when the state is synced
+	//   to a `resourceVersion` at least as fresh as the one provided by the ListOptions.
+	//   If `resourceVersion` is unset, this is interpreted as "consistent read" and the
+	//   bookmark event is send when the state is synced at least to the moment
+	//   when request started being processed.
+	// - `resourceVersionMatch` set to any other value or unset
+	//   Invalid error is returned.
 	//
 	// Defaults to true if `resourceVersion=""` or `resourceVersion="0"` (for backward
 	// compatibility reasons) and to false otherwise.
@@ -1863,8 +1863,8 @@ type ListOptions struct {
 	// shard selector expression. The format uses the shardRange() function
 	// combined with || (logical OR) to specify one or more hash ranges:
 	//
-	//	shardRange(object.metadata.uid, '0x0', '0x8000000000000000')
-	//	shardRange(object.metadata.uid, '0x0', '0x8000000000000000') || shardRange(object.metadata.uid, '0x8000000000000000', '0x10000000000000000')
+	//   shardRange(object.metadata.uid, '0x0', '0x8000000000000000')
+	//   shardRange(object.metadata.uid, '0x0', '0x8000000000000000') || shardRange(object.metadata.uid, '0x8000000000000000', '0x10000000000000000')
 	//
 	// Field paths use CEL-style object-rooted syntax (e.g. "object.metadata.uid"),
 	// NOT the fieldSelector format ("metadata.uid"). Currently supported paths:
@@ -1877,15 +1877,14 @@ type ListOptions struct {
 	// upper bound equals 2^64.
 	//
 	// Examples:
-	//
-	//	2-shard split:
-	//	  shard 0: shardRange(object.metadata.uid, '0x0000000000000000', '0x8000000000000000')
-	//	  shard 1: shardRange(object.metadata.uid, '0x8000000000000000', '0x10000000000000000')
-	//	4-shard split:
-	//	  shard 0: shardRange(object.metadata.uid, '0x0000000000000000', '0x4000000000000000')
-	//	  shard 1: shardRange(object.metadata.uid, '0x4000000000000000', '0x8000000000000000')
-	//	  shard 2: shardRange(object.metadata.uid, '0x8000000000000000', '0xc000000000000000')
-	//	  shard 3: shardRange(object.metadata.uid, '0xc000000000000000', '0x10000000000000000')
+	//   2-shard split:
+	//     shard 0: shardRange(object.metadata.uid, '0x0000000000000000', '0x8000000000000000')
+	//     shard 1: shardRange(object.metadata.uid, '0x8000000000000000', '0x10000000000000000')
+	//   4-shard split:
+	//     shard 0: shardRange(object.metadata.uid, '0x0000000000000000', '0x4000000000000000')
+	//     shard 1: shardRange(object.metadata.uid, '0x4000000000000000', '0x8000000000000000')
+	//     shard 2: shardRange(object.metadata.uid, '0x8000000000000000', '0xc000000000000000')
+	//     shard 3: shardRange(object.metadata.uid, '0xc000000000000000', '0x10000000000000000')
 	//
 	// This is an alpha field and requires enabling the ShardedListAndWatch feature gate.
 	// +featureGate=ShardedListAndWatch
@@ -3165,10 +3164,8 @@ type StatusCause struct {
 	// Optional.
 	//
 	// Examples:
-	//
-	//	"name" - the field "name" on the current resource
-	//	"items[0].name" - the field "name" on the first array entry in "items"
-	//
+	//   "name" - the field "name" on the current resource
+	//   "items[0].name" - the field "name" on the first array entry in "items"
 	// +optional
 	Field         *string `protobuf:"bytes,3,opt,name=field" json:"field,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -3732,10 +3729,10 @@ type WatchEvent struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	Type  *string                `protobuf:"bytes,1,opt,name=type" json:"type,omitempty"`
 	// Object is:
-	//   - If Type is Added or Modified: the new state of the object.
-	//   - If Type is Deleted: the state of the object immediately before deletion.
-	//   - If Type is Error: *Status is recommended; other types may make sense
-	//     depending on context.
+	//  * If Type is Added or Modified: the new state of the object.
+	//  * If Type is Deleted: the state of the object immediately before deletion.
+	//  * If Type is Error: *Status is recommended; other types may make sense
+	//    depending on context.
 	Object        *runtime.RawExtension `protobuf:"bytes,2,opt,name=object" json:"object,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache

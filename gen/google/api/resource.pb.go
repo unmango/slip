@@ -215,14 +215,14 @@ type ResourceDescriptor struct {
 	// The path pattern must follow the syntax, which aligns with HTTP binding
 	// syntax:
 	//
-	//	Template = Segment { "/" Segment } ;
-	//	Segment = LITERAL | Variable ;
-	//	Variable = "{" LITERAL "}" ;
+	//     Template = Segment { "/" Segment } ;
+	//     Segment = LITERAL | Variable ;
+	//     Variable = "{" LITERAL "}" ;
 	//
 	// Examples:
 	//
-	//   - "projects/{project}/topics/{topic}"
-	//   - "projects/{project}/knowledgeBases/{knowledge_base}"
+	//     - "projects/{project}/topics/{topic}"
+	//     - "projects/{project}/knowledgeBases/{knowledge_base}"
 	//
 	// The components in braces correspond to the IDs for each resource in the
 	// hierarchy. It is expected that, if multiple patterns are provided,
@@ -236,17 +236,17 @@ type ResourceDescriptor struct {
 	//
 	// Example:
 	//
-	//	// The InspectTemplate message originally only supported resource
-	//	// names with organization, and project was added later.
-	//	message InspectTemplate {
-	//	  option (google.api.resource) = {
-	//	    type: "dlp.googleapis.com/InspectTemplate"
-	//	    pattern:
-	//	    "organizations/{organization}/inspectTemplates/{inspect_template}"
-	//	    pattern: "projects/{project}/inspectTemplates/{inspect_template}"
-	//	    history: ORIGINALLY_SINGLE_PATTERN
-	//	  };
-	//	}
+	//     // The InspectTemplate message originally only supported resource
+	//     // names with organization, and project was added later.
+	//     message InspectTemplate {
+	//       option (google.api.resource) = {
+	//         type: "dlp.googleapis.com/InspectTemplate"
+	//         pattern:
+	//         "organizations/{organization}/inspectTemplates/{inspect_template}"
+	//         pattern: "projects/{project}/inspectTemplates/{inspect_template}"
+	//         history: ORIGINALLY_SINGLE_PATTERN
+	//       };
+	//     }
 	History ResourceDescriptor_History `protobuf:"varint,4,opt,name=history,proto3,enum=google.api.ResourceDescriptor_History" json:"history,omitempty"`
 	// The plural name used in the resource name and permission names, such as
 	// 'projects' for the resource name of 'projects/{project}' and the permission
@@ -361,22 +361,22 @@ type ResourceReference struct {
 	//
 	// Example:
 	//
-	//	message Subscription {
-	//	  string topic = 2 [(google.api.resource_reference) = {
-	//	    type: "pubsub.googleapis.com/Topic"
-	//	  }];
-	//	}
+	//     message Subscription {
+	//       string topic = 2 [(google.api.resource_reference) = {
+	//         type: "pubsub.googleapis.com/Topic"
+	//       }];
+	//     }
 	//
 	// Occasionally, a field may reference an arbitrary resource. In this case,
 	// APIs use the special value * in their resource reference.
 	//
 	// Example:
 	//
-	//	message GetIamPolicyRequest {
-	//	  string resource = 2 [(google.api.resource_reference) = {
-	//	    type: "*"
-	//	  }];
-	//	}
+	//     message GetIamPolicyRequest {
+	//       string resource = 2 [(google.api.resource_reference) = {
+	//         type: "*"
+	//       }];
+	//     }
 	Type string `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
 	// The resource type of a child collection that the annotated field
 	// references. This is useful for annotating the `parent` field that
@@ -384,11 +384,11 @@ type ResourceReference struct {
 	//
 	// Example:
 	//
-	//	message ListLogEntriesRequest {
-	//	  string parent = 1 [(google.api.resource_reference) = {
-	//	    child_type: "logging.googleapis.com/LogEntry"
-	//	  };
-	//	}
+	//     message ListLogEntriesRequest {
+	//       string parent = 1 [(google.api.resource_reference) = {
+	//         child_type: "logging.googleapis.com/LogEntry"
+	//       };
+	//     }
 	ChildType     string `protobuf:"bytes,2,opt,name=child_type,json=childType,proto3" json:"child_type,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache

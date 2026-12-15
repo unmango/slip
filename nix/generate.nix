@@ -21,6 +21,6 @@ writeShellApplication {
     rm -rf gen
     cp -R --no-preserve=mode,ownership ${generated}/gen gen
 
-    echo "generated from $(cat gen/SOURCE)"
+    echo "generated from apis $(cat gen/SOURCE)"
   '';
 }

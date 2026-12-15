@@ -3,6 +3,7 @@
 # `make generate` copies this into `gen/`; `checks.generate` diffs it against
 # what is checked in.
 {
+  apisRev,
   apisWorkspace,
   bufLib,
   protoc-gen-go,
@@ -35,8 +36,9 @@ bufLib.generate {
     "${apisWorkspace}/third_party/k8s/k8s.io/apimachinery/pkg/runtime/schema/generated.proto"
   ];
 
-  # Records the workspace the tree came from.
+  # The input's revision rather than the workspace store path, which differs
+  # per system and would fail `checks.generate` on every platform but one.
   env.postRun = ''
-    echo "${apisWorkspace}" > "$out/gen/SOURCE"
+    echo "${apisRev}" > "$out/gen/SOURCE"
   '';
 }

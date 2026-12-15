@@ -38,7 +38,7 @@ The binary is `slip`; the module is `github.com/unmango/slip`.
 
 ## Things that will otherwise be gotten wrong
 
-**`gen/` is generated.** `packages.generated` builds the tree with `a2b`'s buf library against the buf workspace from the pinned `apis` flake input, which is what makes the `k8s.io/apimachinery` imports resolve without network or BSR. `make generate` copies that derivation into `gen/`, and `checks.generate` diffs the two, so `nix flake check` fails when the checked-in tree falls behind the pinned input. `gen/SOURCE` records the store path it came from. Never edit it; regenerate.
+**`gen/` is generated.** `packages.generated` builds the tree with `a2b`'s buf library against the buf workspace from the pinned `apis` flake input, which is what makes the `k8s.io/apimachinery` imports resolve without network or BSR. `make generate` copies that derivation into `gen/`, and `checks.generate` diffs the two, so `nix flake check` fails when the checked-in tree falls behind the pinned input. `gen/SOURCE` records the `apis` input revision it came from, not a store path, because the workspace's store path differs per system. Never edit it; regenerate.
 
 **`buf.gen.yaml` is the only template.** Both the dev shell's `buf generate` and `nix/generated.nix` read the in-tree file, so the config has one home. `protoc-gen-go` reaches the derivation through `nativeBuildInputs`, because `local: protoc-gen-go` resolves off `PATH`.
 
