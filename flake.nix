@@ -68,6 +68,7 @@
 
           packages.generated = pkgs.callPackage ./nix/generated.nix {
             apisWorkspace = inputs'.apis.legacyPackages.unmangoApis.workspace;
+            apisRev = inputs.apis.rev or inputs.apis.narHash;
             bufLib = inputs'.a2b.legacyPackages.lib.buf;
           };
 
